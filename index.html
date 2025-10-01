@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arman - Yamaha Sulawesi Selatan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+    :root {
+        --yamaha-blue: #002d70;
+        --yamaha-red: #e31837;
+        --yamaha-gold: #d4af37;
+        --text-light: #ffffff;
+        --text-dark: #2c3e50;
+        --card-bg: rgba(255, 255, 255, 0.95);
+        --card-border: rgba(255, 255, 255, 0.2);
+        --bg-gradient: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        background: var(--bg-gradient);
+        color: var(--text-dark);
+        min-height: 100vh;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Inter', sans-serif;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: -1;
+        opacity: 0.3;
+    }
+    
+    .wa-float {
+        position: fixed;
+        top: 80%;
+        right: 20px;
+        transform: translateY(-50%);
+        background-color: #25D366;
+        color: white;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        z-index: 999;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .wa-float:hover {
+        transform: translateY(-50%) scale(1.1);
+        background-color: #1ebe5d;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        text-align: center;
+        z-index: 1;
+    }
+    
+    .header {
+        margin-bottom: 25px;
+        animation: fadeInDown 1s ease;
+    }
+    
+    .yamaha-logo {
+        height: 70px;
+        width: auto;
+        margin-bottom: 15px;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+    
+    .profile-section {
+        margin-bottom: 40px;
+        animation: fadeInUp 1s ease;
+    }
+    
+    .profile-img-container {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 20px;
+        border: 3px solid var(--text-light);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        transition: all 0.4s ease;
+        position: relative;
+    }
+    
+    .profile-img-container:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .name {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--yamaha-blue);
+        font-family: 'Montserrat', sans-serif;
+        letter-spacing: -0.5px;
+    }
+    
+    .title {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        color: var(--yamaha-red);
+        font-weight: 500;
+    }
+    
+    .links {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto 40px;
+    }
+    
+    .link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        padding: 16px 20px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    .link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .link i {
+        margin-right: 12px;
+        font-size: 24px;
+        width: 24px;
+        text-align: center;
+    }
+    
+    .whatsapp {
+        color: #25D366;
+        border-left: 4px solid #25D366;
+    }
+    
+    .instagram {
+        color: #E1306C;
+        border-left: 4px solid #E1306C;
+    }
+    
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 40px 0;
+        width: 100%;
+        position: relative;
+    }
+    
+    .divider::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        transform: translateY(-50%);
+    }
+    
+    .divider-content {
+        padding: 0 20px;
+        font-size: 1rem;
+        color: var(--yamaha-blue);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        background: var(--bg-gradient);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .payment-info {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    .payment-title {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        color: var(--yamaha-blue);
+        font-weight: 600;
+    }
+    
+    .payment-methods {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    
+    .payment-method {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid rgba(0, 45, 112, 0.1);
+        color: var(--yamaha-blue);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .payment-method:hover {
+        background: linear-gradient(135deg, #e4e8f0 0%, #d5dbe5 100%);
+    }
+    
+    .leasing-section {
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        width: 100%;
+    }
+    
+    .leasing-title {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        color: var(--yamaha-blue);
+        font-weight: 600;
+    }
+    
+    .leasing-logos {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .leasing-logo {
+        width: 100px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .leasing-logo:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .leasing-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    
+    .products {
+        width: 100%;
+        margin-bottom: 50px;
+        overflow: hidden;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        color: var(--yamaha-blue);
+        text-align: center;
+        font-weight: 700;
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .product {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(30px);
+        cursor: pointer;
+    }
+    
+    .product.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .product:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Slider Styles */
+    .product-slider {
+        position: relative;
+        width: 100%;
+        height: 160px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        background: white;
+    }
+    
+    .slider-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        transition: transform 0.5s ease;
+    }
+    
+    .slider-image {
+        min-width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: white;
+    }
+    
+    .slider-nav {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 10px;
+        transform: translateY(-50%);
+        z-index: 2;
+    }
+    
+    .slider-btn {
+        background: rgba(255, 255, 255, 0.7);
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .slider-btn:hover {
+        background: rgba(255, 255, 255, 0.9);
+        transform: scale(1.1);
+    }
+    
+    .slider-dots {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        z-index: 2;
+    }
+    
+    .slider-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .slider-dot.active {
+        background: var(--yamaha-blue);
+        transform: scale(1.2);
+    }
+    
+    .product-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    .product-type {
+        font-size: 0.85rem;
+        color: var(--yamaha-red);
+        margin-bottom: 10px;
+        font-weight: 500;
+        min-height: 20px;
+    }
+    
+    .product-price {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--yamaha-blue);
+        padding: 10px;
+        background: linear-gradient(135deg, rgba(245, 247, 250, 0.9), rgba(230, 235, 245, 0.9));
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 45, 112, 0.1);
+        position: relative;
+        overflow: hidden;
+        margin-top: auto;
+    }
+    
+    .product-price:hover {
+        background: linear-gradient(135deg, rgba(230, 235, 245, 0.9), rgba(220, 227, 240, 0.9));
+        transform: scale(1.03);
+    }
+    
+    .product-price:active {
+        transform: scale(0.98);
+    }
+
+    /* Product Image untuk produk tanpa slider */
+    .product-image {
+        width: 100%;
+        height: 160px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .product-static-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    
+    .footer {
+        width: 100%;
+        background: var(--card-bg);
+        padding: 35px 25px;
+        border-radius: 16px;
+        text-align: center;
+        margin-top: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    .footer-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--yamaha-blue);
+        font-weight: 700;
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    .contact-info {
+        margin-bottom: 25px;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+    
+    .contact-info p {
+        margin-bottom: 8px;
+    }
+    
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    
+    .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: var(--yamaha-blue);
+        font-size: 20px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    .social-link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        color: var(--yamaha-red);
+    }
+    
+    /* Modal Styles */
+    .product-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        animation: fadeIn 0.3s ease;
+        overflow: auto;
+    }
+
+    .modal-content {
+        position: relative;
+        background: white;
+        margin: 5% auto;
+        padding: 0;
+        width: 90%;
+        max-width: 500px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        color: var(--yamaha-blue);
+        font-size: 35px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 1001;
+        background: rgba(255, 255, 255, 0.9);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .close-modal:hover {
+        background: var(--yamaha-red);
+        color: white;
+        transform: rotate(90deg);
+    }
+
+    .modal-product-image {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .modal-product-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+    .modal-product-info {
+        padding: 25px;
+        text-align: center;
+    }
+
+    .modal-product-info h3 {
+        color: var(--yamaha-blue);
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .modal-product-info p {
+        color: var(--text-dark);
+        margin-bottom: 8px;
+        font-size: 1rem;
+    }
+
+    .modal-product-info p:nth-child(2) {
+        color: var(--yamaha-red);
+        font-weight: 500;
+    }
+
+    .modal-product-info p:nth-child(3) {
+        color: var(--yamaha-blue);
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+
+    .whatsapp-btn {
+        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    .whatsapp-btn:active {
+        transform: translateY(-1px);
+    }
+    
+    /* Profile Modal */
+    .profile-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        animation: fadeIn 0.3s ease;
+        overflow: auto;
+    }
+
+    .profile-modal-content {
+        position: relative;
+        margin: 5% auto;
+        padding: 0;
+        width: 90%;
+        max-width: 500px;
+        animation: slideUp 0.4s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .profile-modal-img {
+        max-width: 100%;
+        max-height: 80vh;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    .fade-in {
+        animation: fadeInUp 0.8s ease forwards;
+        opacity: 0;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .name { font-size: 1.8rem; }
+        .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+        .payment-methods { flex-direction: column; align-items: center; }
+        .payment-method { width: 100%; text-align: center; }
+        .leasing-logos { gap: 15px; }
+        .leasing-logo { width: 85px; height: 50px; }
+        .social-links { gap: 15px; }
+        .modal-content {
+            width: 95%;
+            margin: 10% auto;
+        }
+        .modal-product-image {
+            height: 250px;
+            padding: 20px;
+        }
+        .modal-product-info {
+            padding: 20px;
+        }
+        .modal-product-info h3 {
+            font-size: 1.3rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .profile-img-container { width: 140px; height: 140px; }
+        .name { font-size: 1.6rem; }
+        .title { font-size: 1rem; }
+        .product-grid { grid-template-columns: 1fr; }
+        .section-title { font-size: 1.5rem; }
+        .footer-title { font-size: 1.3rem; }
+        .link { padding: 14px 18px; }
+        .leasing-logo { width: 70px; height: 45px; }
+        .modal-product-image {
+            height: 200px;
+            padding: 15px;
+        }
+        .modal-product-info {
+            padding: 15px;
+        }
+        .whatsapp-btn {
+            padding: 12px 20px;
+            font-size: 0.9rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Tombol WhatsApp mengambang -->
+    <a href="https://wa.me/6281355397363" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <div class="container">
+        <!-- Header dengan Logo Yamaha -->
+        <div class="header">
+            <img src="https://www.yamaha-motor.co.id/web_new/shared/image/logo-sepeda-motor-yamaha-indonesia.png" alt="Yamaha Logo" class="yamaha-logo">
+        </div>
+        
+        <!-- Section Profil -->
+        <div class="profile-section">
+            <div class="profile-img-container" id="profile-img-container" onclick="openProfileModal()">
+                <img src="https://files.catbox.moe/cy15yt.jpg" alt="Arman" class="profile-img" id="profile-img">
+            </div>
+            <h1 class="name">Arman</h1>
+            <p class="title">Sales Executive Yamaha Sulawesi Selatan</p>
+        </div>
+        
+        <!-- Link Sosial Media -->
+        <div class="links">
+            <a href="https://wa.me/6281355397363" class="link whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://www.instagram.com/armanollong?igsh=eHM3eHQ3bzBteWoz" class="link instagram" target="_blank">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+        </div>
+        
+        <!-- Divider dengan Logo Yamaha -->
+        <div class="divider">
+            <div class="divider-content">
+                perusahaan kami bergerak di bidang otomotif penjualan sepeda motor yamaha se sulawesi selatan dan sulawesi barat.
+            </div>
+        </div>
+        
+        <!-- Info Pembayaran -->
+        <div class="payment-info">
+            <h3 class="payment-title">Kami Menerima Pembayaran</h3>
+            <div class="payment-methods">
+                <a href="https://wa.me/6281355397363?text=Halo%20saya%20ingin%20bertanya%20syarat%20pembelian%20cash" class="payment-method">Cash</a>
+                <a href="https://wa.me/6281355397363?text=Halo%20saya%20ingin%20bertanya%20syarat%20pembelian%20kredit" class="payment-method">Simulasi Kredit</a>
+            </div>
+        </div>
+
+        <!-- Section Leasing -->
+        <div class="leasing-section">
+            <h3 class="leasing-title">Support Leasing</h3>
+            <div class="leasing-logos">
+                <div class="leasing-logo">
+                    <img src="https://www.baf.id/static/images/logos/baf.svg" alt="BAF Logo">
+                </div>
+                <div class="leasing-logo">
+                    <img src="https://www.adira.co.id/frontend/assets/img/LOGO-ADIRA.png" alt="ADIRA Logo">
+                </div>
+                <div class="leasing-logo">
+                    <img src="https://mandalafinance.com/_next/static/images/icon-mandala-711513cc7dc0460ec58501df7708ee23.webp" alt="MANDALA Logo">
+                </div>
+                <div class="leasing-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Bank_Mega_2013.svg" alt="MEGA Logo">
+                </div>
+                <div class="leasing-logo">
+                    <img src="https://www.wom.co.id/theme/default/assets/img/wom-finance-logo.png?v=1759307290" alt="WOM Logo">
+                </div>
+                <div class="leasing-logo">
+                    <img src="https://indomobilfinance.com/public/media/Logo%20IMFI%20(NEW).png" alt="IMFI Logo">
+                </div>
+                <div class="leasing-logo">
+                    <img src="https://res.cloudinary.com/mufautoshow/image/upload/f_auto,q_auto/v1700641129/logo-mandiriutama_finance_small.png" alt="MUF Logo">
+                </div>
+                <div class="leasing-logo">
+                    <img src="https://perusahaanjepang.com/wp-content/uploads/2015/08/summit_oto.png" alt="SOF Logo">
+                </div>
+            </div>
+        </div>
+
+        <!-- Produk Yamaha Matic 125 -->
+        <div class="products">
+            <h3 class="section-title">Produk Matic 125</h3>
+            <div class="product-grid">
+                         
+                <!-- Product 2: Gear Ultima Series -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-gearultima">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030522215120818X79618.png" alt="Gear Ultima Hybrid Blue" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202503052222035936K79844.png" alt="Gear Ultima Hybrid Sand" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030522221799555X10141.png" alt="Gear Ultima Hybrid Black" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030522222758454J84340.png" alt="Gear Ultima Hybrid Red" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('gearultima')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('gearultima')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-gearultima">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('gearultima', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('gearultima', 1)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('gearultima', 2)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('gearultima', 3)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">Gear Ultima Hybrid</div>
+                    <div class="product-type" id="product-type-gearultima">Warna Dull Blue</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Gear Ultima Hybrid')">
+                        Rp 21.950.000
+                    </div>
+                </div>
+                
+                <!-- Product 3: Gear Ultima Hybrid S Series -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-gearultimas">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025030522181612285O51534.png" alt="Gear Ultima Hybrid S Grey" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202503052220488174P45627.png" alt="Gear Ultima Hybrid S Silver" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('gearultimas')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('gearultimas')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-gearultimas">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('gearultimas', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('gearultimas', 1)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">Gear Ultima Hybrid S</div>
+                    <div class="product-type" id="product-type-gearultimas">Warna Dark Grey</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Gear Ultima Hybrid S')">
+                        Rp 23.800.000
+                    </div>
+                </div>
+                
+                <!-- Product 4: Mio M3 Series -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-miom3">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025051911283817688W57116.png" alt="Yamaha Mio M3 Metallica Cyan" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025051911302918364Q25138.png" alt="Yamaha Mio M3 Metallica White" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025051911290160771I39257.png" alt="Yamaha Mio M3 Metallica Red" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025051911292554271E73676.png" alt="Yamaha Mio M3 Metallica Black" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('miom3')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('miom3')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-miom3">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('miom3', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('miom3', 1)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('miom3', 2)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('miom3', 3)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">Yamaha Mio M3</div>
+                    <div class="product-type" id="product-type-miom3">Warna Metallica Cyan</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Yamaha Mio M3')">
+                        Rp 20.563.000
+                    </div>
+                </div>
+
+                <!-- PRODUCT BARU: Freego 125 -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-freego">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025060914390790747E27231.png" alt="Yamaha Freego 125 White" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202506091439118073C8496.png" alt="Yamaha Freego 125 Red" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025060914391694380Z32312.png" alt="Yamaha Freego 125 Sand" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202506091439217808E18394.png" alt="Yamaha Freego 125 Black" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('freego')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('freego')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-freego">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('freego', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('freego', 1)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('freego', 2)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('freego', 3)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">Yamaha Freego 125</div>
+                    <div class="product-type" id="product-type-freego">Warna White</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Yamaha Freego 125')">
+                        Rp 24.623.000
+                    </div>
+                </div>
+                
+                <!-- Product 5: X-Ride Series -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-xride">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025070409415976337A27649.png" alt="X-Ride 125 Blue" class="slider-image">
+                            <img src="extremal.image/2025072208562276568O22561.png" alt="X-Ride 125 Black Red" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025072208580140423L22332.png" alt="X-Ride 125 Sand" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('xride')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('xride')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-xride">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('xride', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('xride', 1)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('xride', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">X-Ride 125</div>
+                    <div class="product-type" id="product-type-xride">Warna Blue</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'X-Ride 125')">
+                        Rp 23.189.000
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    <!-- Produk Yamaha Classy -->
+<div class="products">
+    <h3 class="section-title">Produk Classy</h3>
+    <div class="product-grid">
+        <!-- Product 1: FILANO HYBRID LUX -->
+        <div class="product" onclick="openProductModal(this)">
+            <div class="product-slider">
+                <div class="slider-container" id="slider-filanolux">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024103012385668569G38738.png" alt="Filano Hybrid Lux Magma Black" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024020213472067401H24864.png" alt="Filano Hybrid Lux Elixir Dark Silver" class="slider-image">
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('filanolux')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('filanolux')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots" id="dots-filanolux">
+                    <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('filanolux', 0)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('filanolux', 1)"></span>
+                </div>
+            </div>
+            <div class="product-name">Filano Hybrid Lux</div>
+            <div class="product-type" id="product-type-filanolux">Warna Magma Black</div>
+            <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Filano Hybrid Lux')">
+                Rp 30.934.000
+            </div>
+        </div>
+        
+        <!-- Product 2: Filano Hybrid Series -->
+        <div class="product" onclick="openProductModal(this)">
+            <div class="product-slider">
+                <div class="slider-container" id="slider-filano">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024103012395610897K52086.png" alt="Filano Hybrid Neo Magma Green" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024020213481067732Y32927.png" alt="Filano Hybrid Neo Pink Mauve" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023010916512225882T15971.png" alt="Filano Hybrid Neo Dull Blue" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024103012392476507R50569.png" alt="Filano Hybrid Neo White" class="slider-image">
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('filano')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('filano')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots" id="dots-filano">
+                    <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('filano', 0)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('filano', 1)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('filano', 2)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('filano', 3)"></span>
+                </div>
+            </div>
+            <div class="product-name">Filano Hybrid Neo</div>
+            <div class="product-type" id="product-type-filano">Warna Magma Green</div>
+            <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Filano Hybrid Neo')">
+                Rp 30.217.000
+            </div>
+        </div>
+
+        <!-- Product 3: FAZZIO HYBRID LUX -->
+        <div class="product" onclick="openProductModal(this)">
+            <div class="product-slider">
+                <div class="slider-container" id="slider-fazziolux">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111103535560K68930.png" alt="Fazzio Hybrid Lux Titan" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111100398609D40409.png" alt="Fazzio Hybrid Lux White Pearl" class="slider-image">
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('fazziolux')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('fazziolux')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots" id="dots-fazziolux">
+                    <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('fazziolux', 0)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazziolux', 1)"></span>
+                </div>
+            </div>
+            <div class="product-name">Fazzio Hybrid Lux</div>
+            <div class="product-type" id="product-type-fazziolux">Warna Titan</div>
+            <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Fazzio Hybrid Lux')">
+                Rp 26.970.000
+            </div>
+        </div>
+
+        <!-- Product 4: FAZZIO HYBRID NEO -->
+        <div class="product" onclick="openProductModal(this)">
+            <div class="product-slider">
+                <div class="slider-container" id="slider-fazzioneo">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111082657135W57933.png" alt="Fazzio Hybrid Neo Pink Mauve" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111070190706N29115.png" alt="Fazzio Hybrid Neo Green" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111084462639F2025.png" alt="Fazzio Hybrid Neo Dull Blue" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111090739317U61309.png" alt="Fazzio Hybrid Neo Yellow" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111093029501A26124.png" alt="Fazzio Hybrid Neo White" class="slider-image">
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('fazzioneo')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('fazzioneo')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots" id="dots-fazzioneo">
+                    <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('fazzioneo', 0)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazzioneo', 1)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazzioneo', 2)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazzioneo', 3)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazzioneo', 4)"></span>
+                </div>
+            </div>
+            <div class="product-name">Fazzio Hybrid Neo</div>
+            <div class="product-type" id="product-type-fazzioneo">Warna Pink Mauve</div>
+            <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Fazzio Hybrid Neo')">
+                Rp 25.520.000
+            </div>
+        </div>
+
+        <!-- Product 5: FAZZIO HYBRID -->
+        <div class="product" onclick="openProductModal(this)">
+            <div class="product-slider">
+                <div class="slider-container" id="slider-fazzio">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025062114190814455O18634.png" alt="Fazzio Hybrid Grayceful Pink" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025062114193117991G63536.png" alt="Fazzio Hybrid Yolo Black" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024101111115286801U69579.png" alt="Fazzio Hybrid Red" class="slider-image">
+                    <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202410111112217800F98621.png" alt="Fazzio Hybrid" class="slider-image">
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('fazzio')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('fazzio')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots" id="dots-fazzio">
+                    <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('fazzio', 0)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazzio', 1)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazzio', 2)"></span>
+                    <span class="slider-dot" onclick="event.stopPropagation(); slideTo('fazzio', 3)"></span>
+                </div>
+            </div>
+            <div class="product-name">Fazzio Hybrid</div>
+            <div class="product-type" id="product-type-fazzio">Warna Grayceful Pink</div>
+            <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Fazzio Hybrid')">
+                Rp 23.670.000
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Produk Yamaha Maxi -->
+        <div class="products">
+            <h3 class="section-title">Produk Maxi</h3>
+            <div class="product-grid">
+                
+                <!-- Product 2: XMAX 250 CONNECTED -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-xmax">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024100709260615303S86810.png" alt="XMAX 250 Connected Luxury Red" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024100709252593471K95699.png" alt="XMAX 250 Connected Elixir Dark Silver" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024100709251464905B13525.png" alt="XMAX 250 Connected Premium Black" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('xmax')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('xmax')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-xmax">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('xmax', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('xmax', 1)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('xmax', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">XMAX 250 Connected</div>
+                    <div class="product-type" id="product-type-xmax">Warna Luxury Red</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'XMAX 250 Connected')">
+                        Rp 71.867.000
+                    </div>
+                </div>
+                
+                <!-- Product 3: NMAX TURBO -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-nmaxturbo">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024081909172910918Y66823.png" alt="NMAX Turbo Elixir Dark Silver" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024081909173228626E31666.png" alt="NMAX Turbo Magma Black" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('nmaxturbo')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('nmaxturbo')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-nmaxturbo">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('nmaxturbo', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('nmaxturbo', 1)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">NMAX Turbo</div>
+                    <div class="product-type" id="product-type-nmaxturbo">Warna Elixir Dark Silver</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'NMAX Turbo')">
+                        Rp 41.626.000
+                    </div>
+                </div>
+                
+                <!-- Product 4: NMAX NEO VERSION -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-nmaxneo">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024061119281348784W8996.png" alt="NMAX Neo Version White" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024061119274974993S52769.png" alt="NMAX Neo Version Red" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024061119280447401P36863.png" alt="NMAX Neo Version Dull Blue" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024061119274037676S53246.png" alt="NMAX Neo Version Black" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('nmaxneo')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('nmaxneo')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-nmaxneo">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('nmaxneo', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('nmaxneo', 1)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('nmaxneo', 2)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('nmaxneo', 3)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">NMAX Neo Version</div>
+                    <div class="product-type" id="product-type-nmaxneo">Warna White</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'NMAX Neo Version')">
+                        Rp 36.440.000
+                    </div>
+                </div>
+                
+                <!-- Product 6: AEROX ALPHA TURBO -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-image">
+                        <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121816271958241V45290.png" alt="Aerox Alpha Turbo Matte Dark Grey" class="product-static-image">
+                    </div>
+                    <div class="product-name">Aerox Alpha Turbo</div>
+                    <div class="product-type">Warna Matte Dark Grey</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Aerox Alpha Turbo')">
+                        Rp 43.736.000
+                    </div>
+                </div>
+                
+                <!-- Product 7: AEROX ALPHA CYBERCITY -->
+                <div class="product" onclick="openProductModal(this)">
+                    <div class="product-slider">
+                        <div class="slider-container" id="slider-aeroxcyber">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121816284277171U46926.png" alt="Aerox Alpha Cybercity Matte Blue Red" class="slider-image">
+                            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121816295733654M45244.png" alt="Aerox Alpha Cybercity Matte Blue Yellow" class="slider-image">
+                        </div>
+                        <div class="slider-nav">
+                            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('aeroxcyber')">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('aeroxcyber')">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="slider-dots" id="dots-aeroxcyber">
+                            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('aeroxcyber', 0)"></span>
+                            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('aeroxcyber', 1)"></span>
+                        </div>
+                    </div>
+                    <div class="product-name">Aerox Alpha Cybercity</div>
+                    <div class="product-type" id="product-type-aeroxcyber">Warna Matte Blue Red</div>
+                    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Aerox Alpha Cybercity')">
+                        Rp 37.131.000
+                    </div>
+                </div>
+                
+             <!-- Product 8: AEROX ALPHA -->
+<div class="product" onclick="openProductModal(this)">
+    <div class="product-slider">
+        <div class="slider-container" id="slider-aerox">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121816304336063X60009.png" alt="Aerox Alpha Silver" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202412181631142449B3562.png" alt="Aerox Alpha Dark Blue" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121816312836762L44994.png" alt="Aerox Alpha Red" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121816321399623X2863.png" alt="Aerox Alpha Black" class="slider-image">
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('aerox')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('aerox')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="dots-aerox">
+            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('aerox', 0)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('aerox', 1)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('aerox', 2)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('aerox', 3)"></span>
+        </div>
+    </div>
+    <div class="product-name">Aerox Alpha</div>
+    <div class="product-type" id="product-type-aerox">Warna Silver</div>
+    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Aerox Alpha')">
+        Rp 32.474.000
+    </div>
+</div>
+                
+             <!-- Product 9: AEROX 155 -->
+<div class="product" onclick="openProductModal(this)">
+    <div class="product-slider">
+        <div class="slider-container" id="slider-aerox155">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023102416264470586E6961.png" alt="Aerox 155 Dull Blue Orange" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2023102416255597157E83827.png" alt="Aerox 155 Silver Cyan" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/202310241625591732N30808.png" alt="Aerox 155 Metallic Red" class="slider-image">
+            <img src="extremal.image/2023102416263316247N20315.png" alt="Aerox 155 Black Grey" class="slider-image">
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('aerox155')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('aerox155')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="dots-aerox155">
+            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('aerox155', 0)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('aerox155', 1)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('aerox155', 2)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('aerox155', 3)"></span>
+        </div>
+    </div>
+    <div class="product-name">Aerox 155</div>
+    <div class="product-type" id="product-type-aerox155">Warna Dull Blue Orange</div>
+    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Aerox 155')">
+        Rp 31.525.000
+    </div>
+</div>
+                
+               <!-- Product 10: LEXI LX 155 -->
+<div class="product" onclick="openProductModal(this)">
+    <div class="product-slider">
+        <div class="slider-container" id="slider-lexi">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024011612393963487I38488.png" alt="Lexi LX 155 Metallic Red" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024011612394242691D30391.png" alt="Lexi LX 155 Metallic Black" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024011612394539497Z53079.png" alt="Lexi LX 155 Metallic Grey" class="slider-image">
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('lexi')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('lexi')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="dots-lexi">
+            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('lexi', 0)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('lexi', 1)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('lexi', 2)"></span>
+        </div>
+    </div>
+    <div class="product-name">Lexi LX 155</div>
+    <div class="product-type" id="product-type-lexi">Warna Metallic Red</div>
+    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Lexi LX 155')">
+        Rp 28.495.000
+    </div>
+</div>
+
+        <!-- Produk Yamaha Moped -->
+        <div class="products">
+            <h3 class="section-title">Produk Moped</h3>
+            <div class="product-grid">
+               
+           <!-- Product 11: YAMAHA MX KING 150 -->
+<div class="product" onclick="openProductModal(this)">
+    <div class="product-slider">
+        <div class="slider-container" id="slider-mxking">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121208294818193K32820.png" alt="Yamaha MX King 150 Red" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121208304566420S94904.png" alt="Yamaha MX King 150 Cybercity" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024121208304952224R78399.png" alt="Yamaha MX King 150 Silver" class="slider-image">
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('mxking')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('mxking')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="dots-mxking">
+            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('mxking', 0)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('mxking', 1)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('mxking', 2)"></span>
+        </div>
+    </div>
+    <div class="product-name">Yamaha MX King 150</div>
+    <div class="product-type" id="product-type-mxking">Warna Red</div>
+    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Yamaha MX King 150')">
+        Rp 29.750.000
+    </div>
+</div>
+                
+              <!-- Product 12: JUPITER Z1 -->
+<div class="product" onclick="openProductModal(this)">
+    <div class="product-slider">
+        <div class="slider-container" id="slider-jupiter">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025061108303017327J72634.png" alt="Jupiter Z1 Metallic Cyan" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025061108303670252P60271.png" alt="Jupiter Z1 Metallic Red" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025061108304364967I28512.png" alt="Jupiter Z1 Metallic Black" class="slider-image">
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('jupiter')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('jupiter')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="dots-jupiter">
+            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('jupiter', 0)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('jupiter', 1)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('jupiter', 2)"></span>
+        </div>
+    </div>
+    <div class="product-name">Jupiter Z1</div>
+    <div class="product-type" id="product-type-jupiter">Warna Metallic Cyan</div>
+    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Jupiter Z1')">
+        Rp 23.485.000
+    </div>
+</div>
+        <!-- Produk Yamaha Lainnya -->
+        <div class="products">
+            <h3 class="section-title">Produk Lainnya</h3>
+            <div class="product-grid">
+   <!-- Product 13: YAMAHAN XSR 155 -->
+<div class="product" onclick="openProductModal(this)">
+    <div class="product-slider">
+        <div class="slider-container" id="slider-xsr">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015091380240D96357.png" alt="Yamaha XSR 155 Metallic Brown Authentic" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2022122614535230076F30677.png" alt="Yamaha XSR 155 Metallic Black Elegance" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2025012015100168918C54101.png" alt="Yamaha XSR 155 Matte Silver Premium" class="slider-image">
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('xsr')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('xsr')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="dots-xsr">
+            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('xsr', 0)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('xsr', 1)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('xsr', 2)"></span>
+        </div>
+    </div>
+    <div class="product-name">Yamaha XSR 155</div>
+    <div class="product-type" id="product-type-xsr">Warna Metallic Brown Authentic</div>
+    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Yamaha XSR 155')">
+        Rp 44.505.000
+    </div>
+</div>
+                
+                <!-- Product 14: YAMAHA WR155R -->
+<div class="product" onclick="openProductModal(this)">
+    <div class="product-slider">
+        <div class="slider-container" id="slider-wr155">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024120608332924259E57645.png" alt="Yamaha WR155R Blue" class="slider-image">
+            <img src="https://www.yamaha-motor.co.id/uploads/products/new_product_model_image/2024120608333151028P46435.png" alt="Yamaha WR155R Black" class="slider-image">
+        </div>
+        <div class="slider-nav">
+            <button class="slider-btn prev" onclick="event.stopPropagation(); slidePrev('wr155')">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" onclick="event.stopPropagation(); slideNext('wr155')">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="dots-wr155">
+            <span class="slider-dot active" onclick="event.stopPropagation(); slideTo('wr155', 0)"></span>
+            <span class="slider-dot" onclick="event.stopPropagation(); slideTo('wr155', 1)"></span>
+        </div>
+    </div>
+    <div class="product-name">Yamaha WR155R</div>
+    <div class="product-type" id="product-type-wr155">Warna Blue</div>
+    <div class="product-price" onclick="event.stopPropagation(); sendProductInfo(this, 'Yamaha WR155R')">
+        Rp 43.767.000
+    </div>
+</div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3 class="footer-title">Hubungi Kami</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> 
+                    <a href="https://www.google.com/maps?q=SENTRAL+YAMAHA+MAKASSAR,+Jl.+A.+P.+Pettarani+No.18,+Tamamaung,+Kec.+Panakkukang,+Kota+Makassar,+Sulawesi+Selatan" 
+                       target="_blank" 
+                       style="color: inherit; text-decoration: none;">
+                       SENTRAL YAMAHA MAKASSAR
+                    </a>
+                </p>
+                <p>Jl. A. P. Pettarani No.18, Tamamaung, Kec. Panakkukang, Kota Makassar</p>
+                <p>Sulawesi Selatan, Indonesia</p>
+                <p><i class="fas fa-phone"></i> 
+                    <a href="https://wa.me/6281355397363" 
+                       target="_blank" 
+                       style="color: inherit; text-decoration: none;">
+                       +62 813-5539-7363
+                    </a>
+                </p>
+            </div>
+            <div class="social-links">
+                <a href="https://wa.me/6281355397363" class="social-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/armanollong?igsh=eHM3eHQ3bzBteWoz" class="social-link" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Zoom Produk -->
+    <div id="productModal" class="product-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <div class="modal-product-image">
+                <img id="modalImage" src="" alt="Product Image">
+            </div>
+            <div class="modal-product-info">
+                <h3 id="modalProductName"></h3>
+                <p id="modalProductColor"></p>
+                <p id="modalProductPrice"></p>
+                <button class="whatsapp-btn" onclick="contactWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Zoom Foto Profil -->
+    <div id="profileModal" class="profile-modal">
+        <div class="profile-modal-content">
+            <span class="close-modal" onclick="closeProfileModal()">&times;</span>
+            <img src="https://files.catbox.moe/cy15yt.jpg" alt="Arman" class="profile-modal-img">
+        </div>
+    </div>
+
+    <script>
+       // Data warna untuk setiap produk
+const productColors = {
+    'gear125': ['Warna Dull Blue', 'Warna Red', 'Warna Cyan', 'Warna Olive', 'Warna Black'],
+    'gearultima': ['Warna Dull Blue', 'Warna Sand', 'Warna Black', 'Warna Red'],
+    'gearultimas': ['Warna Dark Grey', 'Warna Silver'],
+    'miom3': ['Warna Metallica Cyan', 'Warna Metallica White', 'Warna Metallica Red', 'Warna Metallica Black'],
+    'freego': ['Warna White', 'Warna Red', 'Warna Sand', 'Warna Black'],
+    'xride': ['Warna Blue', 'Warna Black Red', 'Warna Sand'],
+    'filano': ['Warna Magma Green', 'Warna Pink Mauve', 'Warna Dull Blue', 'Warna White'],
+    'filanolux': ['Warna Magma Black', 'Warna Elixir Dark Silver'],
+    'fazziolux': ['Warna Titan', 'Warna White Pearl'],
+    'fazzioneo': ['Warna Pink Mauve', 'Warna Green', 'Warna Dull Blue', 'Warna Yellow', 'Warna White'],
+    'fazzio': ['Warna Grayceful Pink', 'Warna Yolo Black', 'Warna Red', 'Warna'],
+    'xmax': ['Warna Luxury Red', 'Warna Elixir Dark Silver', 'Warna Premium Black'],
+    'nmaxturbo': ['Warna Elixir Dark Silver', 'Warna Magma Black'],
+    'nmaxneo': ['Warna White', 'Warna Red', 'Warna Dull Blue', 'Warna Black'],
+    'nmaxneos': ['Warna Sport Red', 'Warna Sport Black', 'Warna Sport White'],
+    'aeroxcyber': ['Warna Matte Blue Red', 'Warna Matte Blue Yellow'],
+    'aerox': ['Warna Silver', 'Warna Dark Blue', 'Warna Red', 'Warna Black'],
+    'aerox155': ['Warna Dull Blue Orange', 'Warna Silver Cyan', 'Warna Metallic Red', 'Warna Black Grey'],
+    'lexi': ['Warna Metallic Red', 'Warna Metallic Black', 'Warna Metallic Grey'],
+    'mxking': ['Warna Red', 'Warna Cybercity', 'Warna Silver'],
+    'jupiter': ['Warna Metallic Cyan', 'Warna Metallic Red', 'Warna Metallic Black'],
+    'wr155': ['Warna Blue', 'Warna Black'],
+    'xsr': ['Warna Metallic Brown Authentic', 'Warna Metallic Black Elegance', 'Warna Matte Silver Premium']
+};
+
+// Slider state untuk setiap produk
+const sliderState = {};
+
+// Variabel global untuk produk yang sedang dilihat
+let currentProduct = null;
+
+// Fungsi untuk menginisialisasi slider
+function initSlider(sliderId) {
+    const slider = document.getElementById(`slider-${sliderId}`);
+    const dots = document.getElementById(`dots-${sliderId}`);
+    
+    if (slider && dots) {
+        sliderState[sliderId] = {
+            currentSlide: 0,
+            totalSlides: slider.children.length
+        };
+        
+        // Update dots
+        updateDots(sliderId);
+    }
+}
+
+// Fungsi untuk slide ke gambar sebelumnya
+function slidePrev(sliderId) {
+    const state = sliderState[sliderId];
+    if (state) {
+        state.currentSlide = (state.currentSlide - 1 + state.totalSlides) % state.totalSlides;
+        updateSlider(sliderId);
+    }
+}
+
+// Fungsi untuk slide ke gambar berikutnya
+function slideNext(sliderId) {
+    const state = sliderState[sliderId];
+    if (state) {
+        state.currentSlide = (state.currentSlide + 1) % state.totalSlides;
+        updateSlider(sliderId);
+    }
+}
+
+// Fungsi untuk slide ke gambar tertentu
+function slideTo(sliderId, index) {
+    const state = sliderState[sliderId];
+    if (state && index >= 0 && index < state.totalSlides) {
+        state.currentSlide = index;
+        updateSlider(sliderId);
+    }
+}
+
+// Fungsi untuk memperbarui tampilan slider
+function updateSlider(sliderId) {
+    const slider = document.getElementById(`slider-${sliderId}`);
+    const state = sliderState[sliderId];
+    
+    if (slider && state) {
+        slider.style.transform = `translateX(-${state.currentSlide * 100}%)`;
+        updateDots(sliderId);
+        updateColorDescription(sliderId, state.currentSlide);
+    }
+}
+
+// Fungsi untuk memperbarui indikator dots
+function updateDots(sliderId) {
+    const dots = document.getElementById(`dots-${sliderId}`);
+    const state = sliderState[sliderId];
+    
+    if (dots && state) {
+        // Reset semua dots
+        const dotElements = dots.querySelectorAll('.slider-dot');
+        dotElements.forEach(dot => dot.classList.remove('active'));
+        
+        // Set dot aktif
+        if (dotElements[state.currentSlide]) {
+            dotElements[state.currentSlide].classList.add('active');
+        }
+    }
+}
+
+// Fungsi untuk memperbarui deskripsi warna
+function updateColorDescription(sliderId, slideIndex) {
+    const productTypeElement = document.getElementById(`product-type-${sliderId}`);
+    if (productTypeElement && productColors[sliderId] && productColors[sliderId][slideIndex]) {
+        productTypeElement.textContent = productColors[sliderId][slideIndex];
+    }
+}
+
+// Fungsi untuk mengirim informasi produk ke WhatsApp
+function sendProductInfo(element, productName) {
+    const productCard = element.closest('.product');
+    const productColor = productCard.querySelector('.product-type').textContent;
+    
+    // Format pesan WhatsApp
+    const message = `Halo, saya tertarik dengan ${productName} ${productColor}. Bisa info lebih lanjut?`;
+    const encodedMessage = encodeURIComponent(message);
+    
+    // Buka WhatsApp dengan pesan yang sudah diformat
+    window.open(`https://wa.me/6281355397363?text=${encodedMessage}`, '_blank');
+}
+
+// Fungsi untuk mendapatkan gambar aktif dari slider
+function getActiveImageFromSlider(productElement) {
+    const slider = productElement.querySelector('.product-slider');
+    if (slider) {
+        const sliderId = slider.querySelector('.slider-container').id.replace('slider-', '');
+        const state = sliderState[sliderId];
+        
+        if (state) {
+            const sliderContainer = document.getElementById(`slider-${sliderId}`);
+            if (sliderContainer && sliderContainer.children[state.currentSlide]) {
+                return sliderContainer.children[state.currentSlide].src;
+            }
+        }
+    }
+    
+    // Fallback untuk produk tanpa slider
+    const staticImage = productElement.querySelector('.product-static-image');
+    return staticImage ? staticImage.src : '';
+}
+
+// Fungsi untuk membuka modal zoom produk
+function openProductModal(productElement) {
+    const product = getProductData(productElement);
+    currentProduct = product;
+    
+    // Set data ke modal
+    document.getElementById('modalImage').src = product.image;
+    document.getElementById('modalProductName').textContent = product.name;
+    document.getElementById('modalProductColor').textContent = product.color;
+    document.getElementById('modalProductPrice').textContent = product.price;
+    
+    // Tampilkan modal
+    document.getElementById('productModal').style.display = 'block';
+    document.body.style.overflow = 'hidden'; // Prevent scrolling
+}
+
+// Fungsi untuk menutup modal
+function closeProductModal() {
+    document.getElementById('productModal').style.display = 'none';
+    document.body.style.overflow = 'auto'; // Enable scrolling
+    currentProduct = null;
+}
+
+// Fungsi untuk mendapatkan data produk dari elemen
+function getProductData(productElement) {
+    const productName = productElement.querySelector('.product-name').textContent;
+    const productColor = productElement.querySelector('.product-type').textContent;
+    const productPrice = productElement.querySelector('.product-price').textContent;
+    
+    // Dapatkan gambar yang sedang aktif dari slider
+    const productImage = getActiveImageFromSlider(productElement);
+    
+    return {
+        name: productName,
+        color: productColor,
+        price: productPrice,
+        image: productImage
+    };
+}
+
+// Fungsi untuk menghubungi WhatsApp dari modal
+function contactWhatsApp() {
+    if (currentProduct) {
+        const message = `Halo, saya tertarik dengan ${currentProduct.name} ${currentProduct.color}. Bisa info lebih lanjut?`;
+        const encodedMessage = encodeURIComponent(message);
+        window.open(`https://wa.me/6281355397363?text=${encodedMessage}`, '_blank');
+    }
+}
+
+// Fungsi untuk membuka modal profil
+function openProfileModal() {
+    document.getElementById('profileModal').style.display = 'block';
+    document.body.style.overflow = 'hidden'; // Prevent scrolling
+}
+
+// Fungsi untuk menutup modal profil
+function closeProfileModal() {
+    document.getElementById('profileModal').style.display = 'none';
+    document.body.style.overflow = 'auto'; // Enable scrolling
+}
+
+// Event listener untuk klik di luar modal
+window.addEventListener('click', function(event) {
+    const productModal = document.getElementById('productModal');
+    const profileModal = document.getElementById('profileModal');
+    
+    if (event.target === productModal) {
+        closeProductModal();
+    }
+    
+    if (event.target === profileModal) {
+        closeProfileModal();
+    }
+});
+
+// Event listener untuk tombol ESC
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeProductModal();
+        closeProfileModal();
+    }
+});
+
+// Inisialisasi semua slider saat halaman dimuat
+document.addEventListener('DOMContentLoaded', function() {
+    // Inisialisasi slider untuk setiap produk
+    const productIds = [
+        'gear125', 'gearultima', 'gearultimas', 'miom3', 'freego', 'xride', 'filano',
+        'filanolux', 'fazziolux', 'fazzioneo', 'fazzio', 'xmax', 'nmaxturbo', 'nmaxneo', 'nmaxneos',
+        'aeroxcyber', 'aerox', 'aerox155', 'lexi', 'mxking', 'jupiter',
+        'xsr', 'wr155'
+    ];
+    
+    productIds.forEach(id => initSlider(id));
+    
+    // Menambahkan efek animasi pada produk
+    const products = document.querySelectorAll('.product');
+    products.forEach((product, index) => {
+        product.style.animationDelay = `${index * 0.1 + 0.3}s`;
+        product.classList.add('fade-in');
+    });
+});
+    </script>
+</body>
+</html>
